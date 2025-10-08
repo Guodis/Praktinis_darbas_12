@@ -13,6 +13,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity {
     TextView txtWantToShow;
     Button btnShowText;
+    Button btnChangeColor;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,13 +25,20 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
 
-            });
+        });
 
         txtWantToShow = findViewById(R.id.txtWantToShow);
         btnShowText = findViewById(R.id.btnShowText);
+        btnChangeColor = findViewById(R.id.btnChangeColor);
 
+        btnChangeColor.setOnClickListener(v -> {
+            txtWantToShow.setTextColor(0xFF9C27B0);
+        });
         btnShowText.setOnClickListener(v -> {
             txtWantToShow.setText("Kukulis");
+
+
         });
+
     }
 }
